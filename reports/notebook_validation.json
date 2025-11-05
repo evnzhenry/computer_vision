@@ -1,0 +1,16 @@
+{
+  "notebook_executed": true,
+  "expected": [
+    "attr_prevalence_top12.png",
+    "attr_correlation.png",
+    "samples_smiling.png",
+    "samples_male.png",
+    "samples_young.png",
+    "bbox_landmarks_samples.png"
+  ],
+  "missing": [
+    "samples_smiling.png",
+    "samples_male.png",
+    "samples_young.png"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "total_checks": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "README mentions CelebA",
+      "ok": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "README has no non-CelebA references",
+      "ok": true,
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "name": "Slides load celeba_manifest.json",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Slides have no Part A/B loaders",
+      "ok": true,
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "name": "Slides link CelebA report",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Assets: celeba_manifest.json exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Assets: celeba/ dir exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Assets: roadmap_gantt present",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Assets: pipeline_next_steps present",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Report: CelebA_Report.md exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Report: celeba_summary.json exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Report: old Report.md absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Figure: attr_prevalence_top12",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Figure: attr_correlation",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Data: list_attr_celeba.csv exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Data: list_eval_partition.csv exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Data: list_landmarks_align_celeba.csv exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Data: list_bbox_celeba.csv exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Data: img_align_celeba folder exists",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Source: part_a_features.py absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Source: part_b_classification.py absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Source: main.py absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Source: auto_select_run_and_validate.py absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Source: prepare_presentation_assets.py absent",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "Key files have no non-CelebA terms",
+      "ok": true,
+      "details": {
+        "hits": []
+      }
+    }
+  ]
+}

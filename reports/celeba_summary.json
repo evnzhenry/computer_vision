@@ -1,0 +1,22 @@
+{
+  "n_images": 202599,
+  "split_counts": {
+    "train": 162770,
+    "test": 19962,
+    "val": 19867
+  },
+  "prevalence_top12": {
+    "No_Beard": 0.8349399552811219,
+    "Young": 0.773616849046639,
+    "Attractive": 0.51250499755675,
+    "Mouth_Slightly_Open": 0.48342785502396357,
+    "Smiling": 0.48208036564839907,
+    "Wearing_Lipstick": 0.47243569810314956,
+    "High_Cheekbones": 0.45503186096673726,
+    "Male": 0.41675427815537097,
+    "Heavy_Makeup": 0.38692194926924617,
+    "Wavy_Hair": 0.3195672239250934,
+    "Oval_Face": 0.28414256733744986,
+    "Pointy_Nose": 0.27744460732777554
+  }
+}

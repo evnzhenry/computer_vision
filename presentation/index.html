@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CelebA Dataset Analysis</title>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.0.4/dist/reveal.css" />
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.0.4/dist/theme/black.css" id="theme" />
+  <style>
+    .slides section { font-size: 28px; }
+    code { background: rgba(255,255,255,0.1); padding: 2px 6px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
+    .metric { font-size: 32px; margin: 6px 0; }
+  </style>
+  </head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <h2>CelebA Dataset Analysis</h2>
+        <p>Aligned & Cropped Celebrity Faces — attributes, splits, and visuals</p>
+      </section>
+
+      <section>
+        <h3>Objectives & Flow</h3>
+        <ul>
+          <li class="fragment">Establish robust preprocessing and alignment</li>
+          <li class="fragment">Evaluate modern detectors and embedding models</li>
+          <li class="fragment">Quantify performance and calibration across attributes</li>
+          <li class="fragment">Audit bias and ensure fair evaluation</li>
+        </ul>
+        <div style="margin-top: 16px;">
+          <h4>Planned Pipeline</h4>
+          <img src="assets/celeba/pipeline_next_steps.png" style="width:100%; border-radius:4px;" />
+        </div>
+      </section>
+
+      
+
+      <section>
+        <h3>CelebA Dataset Analysis</h3>
+        <p>Key stats and figures generated from CelebA annotations.</p>
+        <div id="celeba-stats" style="margin-bottom: 12px;">
+          <div>Total images: <span id="celeba-nimg">(pending)</span></div>
+          <div>Splits — Train: <span id="celeba-train">(pending)</span>, Val: <span id="celeba-val">(pending)</span>, Test: <span id="celeba-test">(pending)</span></div>
+        </div>
+        <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap: wrap;">
+          <div style="flex:1; min-width: 400px;">
+            <h4>Top Attribute Prevalence</h4>
+            <img id="celeba-prev" style="width:100%; border-radius:4px;" />
+          </div>
+          <div style="flex:1; min-width: 400px;">
+            <h4>Attribute Correlation</h4>
+            <img id="celeba-corr" style="width:100%; border-radius:4px;" />
+          </div>
+        </div>
+        <div style="margin-top: 16px; display:flex; gap:24px; align-items:flex-start; flex-wrap: wrap;">
+          <div style="flex:1; min-width: 360px;">
+            <h4>Samples: Smiling</h4>
+            <img id="celeba-samples-smiling" style="width:100%; border-radius:4px;" />
+          </div>
+          <div style="flex:1; min-width: 360px;">
+            <h4>Samples: Male</h4>
+            <img id="celeba-samples-male" style="width:100%; border-radius:4px;" />
+          </div>
+          <div style="flex:1; min-width: 360px;">
+            <h4>Samples: Young</h4>
+            <img id="celeba-samples-young" style="width:100%; border-radius:4px;" />
+          </div>
+        </div>
+        <div style="margin-top: 16px;">
+          <h4>Landmarks & Bounding Boxes (Samples)</h4>
+          <img id="celeba-overlays" style="width:100%; border-radius:4px;" />
+        </div>
+        <div id="celeba-note" style="font-size:20px;color:#bbb;margin-top:8px;">Run CelebA analysis to populate this section.</div>
+      </section>
+
+      <section>
+        <h3>Challenges & Discussion</h3>
+        <ul>
+          <li>Lighting, pose, expression affecting detection & embeddings</li>
+          <li>Bias in pretrained models; dataset diversity</li>
+          <li>Label noise & cleaning</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Next Steps</h3>
+        <div style="display:flex; gap: 24px; align-items:flex-start; flex-wrap:wrap;">
+          <div style="flex:1; min-width:420px;">
+            <h4>Roadmap</h4>
+            <img src="assets/celeba/roadmap_gantt.png" style="width:100%; border-radius:4px;" />
+          </div>
+          <div style="flex:1; min-width:420px;">
+            <h4>Metrics to Track</h4>
+            <ul>
+              <li class="fragment">Accuracy, F1 (macro/micro), ROC-AUC (per-attribute)</li>
+              <li class="fragment">Calibration (ECE/Brier), PR curves on imbalanced attributes</li>
+              <li class="fragment">Latency per stage; throughput</li>
+              <li class="fragment">Bias audit: subgroup performance deltas</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fragment" style="margin-top:12px; color:#bbb">All results reproducible via <code>src/celeba_analysis.py</code> and the notebook.</p>
+      </section>
+
+      <section>
+        <h3>Thanks</h3>
+        <p>Code: <code>src/</code> • Report: <code>reports/CelebA_Report.md</code></p>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@5.0.4/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({ hash: true });
+
+    // Load CelebA analysis manifest if available
+    fetch('assets/celeba_manifest.json')
+      .then(r => r.ok ? r.json() : Promise.reject('no celeba manifest'))
+      .then(m => {
+        const s = m.summary || {}; const f = m.figures || {}; const sp = s.splits || {};
+        const gi = id => document.getElementById(id);
+        if (s.n_images) gi('celeba-nimg').textContent = s.n_images;
+        gi('celeba-train').textContent = sp.train ?? 0;
+        gi('celeba-val').textContent = sp.val ?? 0;
+        gi('celeba-test').textContent = sp.test ?? 0;
+        if (f.prevalence_top12) gi('celeba-prev').src = f.prevalence_top12;
+        if (f.correlation) gi('celeba-corr').src = f.correlation;
+        if (f.samples) {
+          if (f.samples.Smiling) gi('celeba-samples-smiling').src = f.samples.Smiling;
+          if (f.samples.Male) gi('celeba-samples-male').src = f.samples.Male;
+          if (f.samples.Young) gi('celeba-samples-young').src = f.samples.Young;
+        }
+        if (f.bbox_landmarks) gi('celeba-overlays').src = f.bbox_landmarks;
+        gi('celeba-note').style.display = 'none';
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

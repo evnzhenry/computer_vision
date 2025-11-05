@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "n_images": 202599,
+    "splits": {
+      "train": 162770,
+      "test": 19962,
+      "val": 19867
+    },
+    "top_attributes": [
+      {
+        "name": "No_Beard",
+        "prevalence": 0.8349399552811219
+      },
+      {
+        "name": "Young",
+        "prevalence": 0.773616849046639
+      },
+      {
+        "name": "Attractive",
+        "prevalence": 0.51250499755675
+      },
+      {
+        "name": "Mouth_Slightly_Open",
+        "prevalence": 0.48342785502396357
+      },
+      {
+        "name": "Smiling",
+        "prevalence": 0.48208036564839907
+      }
+    ]
+  },
+  "figures": {
+    "prevalence_top12": "assets/celeba/attr_prevalence_top12.png",
+    "correlation": "assets/celeba/attr_correlation.png",
+    "bbox_landmarks": "assets/celeba/bbox_landmarks_samples.png",
+    "samples": {}
+  }
+}
